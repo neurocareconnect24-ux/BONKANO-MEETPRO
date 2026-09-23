@@ -12,7 +12,10 @@ import 'components/patient_card.dart';
 import '../../utils/colors.dart';
 import '../../utils/constants.dart';
 import '../../utils/app_common.dart';
-import '../appointment/add_appointment/add_patient_dialog.dart';class AllPatientList extends StatelessWidget {
+import '../appointment/add_appointment/add_patient_dialog.dart';
+import 'patient_detail_screen.dart';
+
+class AllPatientList extends StatelessWidget {
   AllPatientList({super.key});
 
   final AllPatientListcontroller allPatientsCont = Get.put(AllPatientListcontroller());
@@ -36,7 +39,23 @@ import '../appointment/add_appointment/add_patient_dialog.dart';class AllPatient
                 child: const Icon(Icons.add, color: Colors.white),
               )
             : null,
-        body: SnapHelperWidget(
+        body: Column(
+          children: [
+            AppTextField(
+              controller: allPatientsCont.searchCont,
+              textFieldType: TextFieldType.OTHER,
+              decoration: InputDecoration(hintText: 'Rechercher...', prefixIcon: const Icon(Icons.search, color: appColorPrimary), filled: true, fillColor: context.cardColor, border: OutlineInputBorder(borderRadius: radius(), borderSide: BorderSide.none)),
+              onChanged: (val) {
+                allPatientsCont.patientPage(1);
+                allPatientsCont.getPatientList(showloader: false);
+              },
+              onFieldSubmitted: (val) {
+                allPatientsCont.patientPage(1);
+                allPatientsCont.getPatientList();
+              },
+            ).paddingSymmetric(horizontal: 16, vertical: 16),
+            Expanded(
+              child: SnapHelperWidget(
           future: allPatientsCont.patientFuture.value,
           loadingWidget: allPatientsCont.isLoading.value ? const Offstage() : const LoaderWidget(),
           errorBuilder: (error) {
@@ -76,7 +95,7 @@ import '../appointment/add_appointment/add_patient_dialog.dart';class AllPatient
                 itemBuilder: (ctx, index) {
                   return GestureDetector(
                     onTap: () {
-                      // Get.to(() => PatientDetailScreen(), arguments: allPatientsCont.patientList[index]);
+                      Get.to(() => PatientDetailScreen(), arguments: allPatientsCont.patientList[index]);
                     },
                     child: PatientCardWid(patient: allPatientsCont.patientList[index]).paddingBottom(16),
                   );
@@ -84,6 +103,8 @@ import '../appointment/add_appointment/add_patient_dialog.dart';class AllPatient
               ),
             );
           },
-        ).paddingSymmetric(vertical: 16));
+        ))
+          ],
+        ));
   }
 }

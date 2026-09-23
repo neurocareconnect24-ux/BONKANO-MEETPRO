@@ -1,3 +1,4 @@
+import '../../../main.dart';
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:bonkano_meet_pro/utils/colors.dart';
@@ -50,7 +51,11 @@ class PatientCardWid extends StatelessWidget {
                           ),
                           8.width,
                           Text(
-                            gender.name,
+                            gender.slug?.toLowerCase() == 'male' 
+                              ? locale.value.male 
+                              : (gender.slug?.toLowerCase() == 'female' 
+                                  ? locale.value.female 
+                                  : gender.name),
                             style: secondaryTextStyle(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

@@ -1,3 +1,4 @@
+import '../../copilot/copilot_service.dart';
 // ignore_for_file: unrelated_type_equality_checks
 
 import 'dart:async';
@@ -97,6 +98,10 @@ class AddEncountersController extends GetxController {
     selectClinic(selectedAppClinic.value);
     getClinicList();
     getPatientList();
+    
+    if (CopilotService.instance.hasPendingDescription) {
+      descriptionCont.text = CopilotService.instance.popPendingDescription();
+    }
     getArgument();
     super.onReady();
   }

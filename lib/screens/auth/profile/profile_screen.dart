@@ -1,3 +1,5 @@
+import '../../patient/all_patient_list.dart';
+import 'package:bonkano_meet_pro/screens/videos/doctor_videos_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nb_utils/nb_utils.dart';
@@ -72,7 +74,29 @@ class ProfileScreen extends StatelessWidget {
                   }),
                 ),
                 16.height,
+                16.height,
+                if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor))
+                  SettingItemWidget(
+                    decoration: boxDecorationDefault(color: context.cardColor),
+                    title: 'Mes conseils vid\u00e9os',
+                    subTitle: 'G\u00e9rer vos vid\u00e9os sant\u00e9 et reels',
+                    splashColor: transparentColor,
+                    leading: const Icon(Icons.video_library_rounded, color: appColorPrimary),
+                    onTap: () {
+                      Get.to(() => DoctorVideosScreen());
+                    },
+                  ),
                 SettingItemWidget(
+                    decoration: boxDecorationDefault(color: context.cardColor),
+                    title: 'Mes patients',
+                    subTitle: 'Gérer votre liste de patients',
+                    splashColor: transparentColor,
+                    leading: commonLeadingWid(imgPath: Assets.iconsIcPatients).circularLightPrimaryBg(),
+                    onTap: () {
+                      Get.to(() => AllPatientList());
+                    },
+                  ),
+                  SettingItemWidget(
                   decoration: boxDecorationDefault(color: context.cardColor),
                   title: locale.value.editProfile,
                   subTitle: locale.value.personalizeYourProfile,

@@ -1256,7 +1256,7 @@ class LanguageFr extends BaseLanguage {
   String get noProblemAdded => "Aucun problème ajouté";
 
   @override
-  String get clinicalDetail => "Détail clinique";
+  String get clinicalDetail => "Prescriptions";
 
   @override
   String get moreInformation => "Plus d'information";
@@ -1268,7 +1268,7 @@ class LanguageFr extends BaseLanguage {
   String get showBodyChartRelatedInformation => "Afficher les informations liées au tableau du corps";
 
   @override
-  String get viewReport => "Voir le rapport";
+  String get viewReport => "Documents de consultations";
 
   @override
   String get showReportRelatedInformation => "Afficher le rapport des informations connexes";
@@ -1758,10 +1758,10 @@ class LanguageFr extends BaseLanguage {
   String get patientCreatedSuccessfully => 'Patient créé avec succès';
 
   @override
-  String get male => 'Homme';
+  String get male => 'Masculin';
 
   @override
-  String get female => 'Femme';
+  String get female => 'Féminin';
 
   @override
   String get optional => 'Optionnel';

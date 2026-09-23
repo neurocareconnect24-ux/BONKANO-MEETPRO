@@ -32,17 +32,8 @@ class MedicalActsController extends GetxController {
         perPage: 100, // Fetch a good chunk
       );
       
-      // Fetch Appointments (Consultations)
-      List<AppointmentData> appointments = [];
-      await CoreServiceApis.getAppointmentList(
-        patientId: patient.id,
-        appointments: appointments,
-        page: 1,
-        perPage: 100,
-      );
-      
-      // Combine and Sort by Date Descending
-      List<dynamic> combined = [...encounters, ...appointments];
+      // Combiner (ici uniquement les encounters selon la demande utilisateur)
+      List<dynamic> combined = [...encounters];
       combined.sort((a, b) {
         DateTime dateA = _getDateTime(a);
         DateTime dateB = _getDateTime(b);

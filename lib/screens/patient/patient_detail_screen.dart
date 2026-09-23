@@ -14,6 +14,8 @@ import 'components/patient_info_card.dart';
 import 'model/patient_argument_model.dart';
 import 'patient_detail_controller.dart';
 import 'medical_acts_screen.dart';
+import '../health_space/health_space_screen.dart';
+import 'package:bonkano_meet_pro/screens/copilot/copilot_screen.dart';
 
 class PatientDetailScreen extends StatelessWidget {
   PatientDetailScreen({super.key});
@@ -48,6 +50,34 @@ class PatientDetailScreen extends StatelessWidget {
             ],
           ),
           SizedBox(height: sizeOfInfoCard * 0.6 + 24),
+          SettingItemWidget(
+            title: "Nouvelle Consultation IA",
+            decoration: boxDecorationDefault(),
+            subTitle: "Lancer le Copilote IA pour ce patient",
+            splashColor: transparentColor,
+            onTap: () {
+              Get.to(() => CopilotScreen()); // Will open Copilot for this patient
+            },
+            titleTextStyle: boldTextStyle(size: 14),
+            leading: commonLeadingWid(imgPath: Assets.iconsIcWrite, color: appColorPrimary),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: darkGray),
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+          ).paddingSymmetric(horizontal: 24),
+          16.height,
+          SettingItemWidget(
+            title: "Dossier Médical",
+            decoration: boxDecorationDefault(),
+            subTitle: "Espace santé (Antécédents, Traitements, etc.)",
+            splashColor: transparentColor,
+            onTap: () {
+              Get.to(() => HealthSpaceScreen(), arguments: patientDetailCont.patientModel.value);
+            },
+            titleTextStyle: boldTextStyle(size: 14),
+            leading: Icon(Icons.medical_services_outlined, color: Colors.green, size: 24),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: darkGray),
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+          ).paddingSymmetric(horizontal: 24),
+          16.height,
           SettingItemWidget(
             title: locale.value.encounters,
             decoration: boxDecorationDefault(),

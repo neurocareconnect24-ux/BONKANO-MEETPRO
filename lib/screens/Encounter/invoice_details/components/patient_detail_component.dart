@@ -1,3 +1,4 @@
+import '../../../../main.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:nb_utils/nb_utils.dart';
@@ -44,7 +45,11 @@ class PatientDetailComponent extends StatelessWidget {
               ),
               14.width,
               Text(
-                patientData.userGender.capitalizeFirst!,
+                patientData.userGender.toLowerCase() == 'male'
+                  ? locale.value.male
+                  : (patientData.userGender.toLowerCase() == 'female'
+                      ? locale.value.female
+                      : patientData.userGender),
                 style: secondaryTextStyle(
                   size: 12,
                   color: dividerColor,

@@ -15,6 +15,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   iris_method_channel
   nb_utils
   permission_handler_windows
+  record_windows
   url_launcher_windows
 )
 

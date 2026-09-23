@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +40,9 @@ bool get isFCMSupported => !kIsWeb && (Platform.isAndroid || Platform.isIOS || P
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  Intl.defaultLocale = 'fr';
+  await initializeDateFormatting('fr', null);
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((value) {
     if (isFCMSupported) {
       PushNotificationService().initFirebaseMessaging();
@@ -47,7 +52,7 @@ void main() async {
     }
   }).catchError(onError);
 
-  await GetStorage.init();
+  if (Platform.isWindows) { String path = '${Directory.current.path}\\storage'; Directory(path).createSync(recursive: true); await GetStorage('GetStorage', path).initStorage; } else { await GetStorage.init(); }
   //
   fontFamilyPrimaryGlobal = GoogleFonts.interTight(fontWeight: FontWeight.w500).fontFamily;
   textPrimarySizeGlobal = 14;

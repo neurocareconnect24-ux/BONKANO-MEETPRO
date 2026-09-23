@@ -136,7 +136,7 @@ Future<void> reGenerateToken() async {
     req[UserKeys.loginType] = loginUserData.value.loginType;
   } else {
     if (userPassword == null || userPassword.isEmpty) {
-      // Pas de mot de passe stocké → forcer la déconnexion
+      // Pas de mot de passe stocké â†’ forcer la déconnexion
       ProfileController().handleLogout();
       return;
     }
@@ -156,8 +156,8 @@ Future handleResponse(Response response, {HttpResponseType httpResponseType = Ht
   }
 
   if (response.statusCode.isSuccessful()) {
-    if (response.body.trim().isJson()) {
-      Map body = jsonDecode(response.body.trim());
+    if (utf8.decode(response.bodyBytes).trim().isJson()) {
+      Map body = jsonDecode(utf8.decode(response.bodyBytes).trim());
 
       if (body.containsKey('status')) {
         if (isFlutterWave.validate()) {
@@ -203,7 +203,7 @@ Future handleResponse(Response response, {HttpResponseType httpResponseType = Ht
   } else if (response.statusCode == 504) {
     throw locale.value.gatewayTimeout;
   } else {
-    Map body = jsonDecode(response.body.trim());
+    Map body = jsonDecode(utf8.decode(response.bodyBytes).trim());
 
     if (body.containsKey('status') && body['status']) {
       return body;
@@ -309,7 +309,7 @@ void apiPrint({
   bool fullLog = false,
 }) {
   if (fullLog) {
-    dev.log("┌───────────────────────────────────────────────────────────────────────────────────────────────────────");
+    dev.log("â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€");
     dev.log("\u001b[93m Url: \u001B[39m $url");
     dev.log("\u001b[93m endPoint: \u001B[39m \u001B[1m$endPoint\u001B[22m");
     dev.log("\u001b[93m header: \u001B[39m \u001b[96m$headers\u001B[39m");
@@ -319,9 +319,9 @@ void apiPrint({
     dev.log(statusCode.isSuccessful() ? "\u001b[32m" : "\u001b[31m");
     dev.log('Response ($methodtype) $statusCode: $responseBody');
     dev.log("\u001B[0m");
-    dev.log("└───────────────────────────────────────────────────────────────────────────────────────────────────────");
+    dev.log("â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€");
   } else {
-    log("┌───────────────────────────────────────────────────────────────────────────────────────────────────────");
+    log("â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€");
     log("\u001b[93m Url: \u001B[39m $url");
     log("\u001b[93m endPoint: \u001B[39m \u001B[1m$endPoint\u001B[22m");
     log("\u001b[93m header: \u001B[39m \u001b[96m$headers\u001B[39m");
@@ -331,7 +331,7 @@ void apiPrint({
     log(statusCode.isSuccessful() ? "\u001b[32m" : "\u001b[31m");
     log('Response ($methodtype) $statusCode: ${formatJson(responseBody)}');
     log("\u001B[0m");
-    log("└───────────────────────────────────────────────────────────────────────────────────────────────────────");
+    log("â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€");
   }
 }
 
@@ -343,5 +343,51 @@ String formatJson(String jsonStr) {
   } on Exception catch (e) {
     dev.log("\x1b[31m formatJson error ::-> ${e.toString()} \x1b[0m");
     return jsonStr;
+  }
+}
+
+Future buildMultiPartResponse({
+  required String endPoint,
+  required Map<String, dynamic> request,
+  Map<String, String>? header,
+  List<File>? files,
+  String? fileKey,
+  bool isKeyRequireIndexing = false,
+}) async {
+  try {
+    MultipartRequest multiPartRequest = await getMultiPartRequest(endPoint);
+    multiPartRequest.headers.addAll(buildHeaderTokens());
+    multiPartRequest.fields.addAll(await getMultipartFields(val: request));
+    if (files != null && files.isNotEmpty) {
+      files.removeWhere((element) => element.path.isEmpty);
+      if (files.length > 1) {
+        for (int index = 0; index < files.length; index++) {
+          final element = files[index];
+          multiPartRequest.files.add(await http.MultipartFile.fromPath("${fileKey}_$index", element.path));
+        }
+      } else if (files.length == 1) {
+        final element = files.first;
+        if (isKeyRequireIndexing) {
+          multiPartRequest.files.add(await http.MultipartFile.fromPath("${fileKey}_0", element.path));
+        } else {
+          multiPartRequest.files.add(await http.MultipartFile.fromPath("$fileKey", element.path));
+        }
+      }
+    }
+
+    http.Response response = await http.Response.fromStream(await multiPartRequest.send());
+
+    apiPrint(
+      url: multiPartRequest.url.toString(),
+      headers: jsonEncode(multiPartRequest.headers),
+      request: jsonEncode(multiPartRequest.fields),
+      hasRequest: true,
+      statusCode: response.statusCode,
+      responseBody: response.body,
+      methodtype: "MultiPart",
+    );
+    return await handleResponse(response);
+  } catch (e) {
+    throw e;
   }
 }

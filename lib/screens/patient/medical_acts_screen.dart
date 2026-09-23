@@ -10,7 +10,7 @@ import '../Encounter/model/encounters_list_model.dart';
 import '../appointment/components/appointment_card.dart';
 import '../appointment/model/appointments_res_model.dart';
 import 'medical_acts_controller.dart';
-import '../Encounter/add_encounter/encounter_dashboard_screen.dart';
+import '../Encounter/encounter_dashboard/encounter_dashboard.dart';
 import '../appointment/appointment_detail.dart';
 
 class MedicalActsScreen extends StatelessWidget {
@@ -55,7 +55,7 @@ class MedicalActsScreen extends StatelessWidget {
                   return AllEncounterCard(
                     encounterElement: item,
                     onEncounterClick: () {
-                      Get.to(() => EncounterDashboardScreen(), arguments: item.id);
+                      Get.to(() => EncountersDashboardScreen(encounterDetail: item), arguments: item.id);
                     },
                   ).paddingBottom(16);
                 } else if (item is AppointmentData) {

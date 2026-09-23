@@ -138,4 +138,30 @@ class APIEndPoints {
 
   //Booking for Other
   static const String otherMemberPatientList = 'other-members-list';
+
+  //Health Space
+  static const String getMedicalHistory = 'get-medical-history';
+  static const String saveMedicalHistory = 'save-medical-history';
+  static const String deleteMedicalHistory = 'delete-medical-history';
+  static const String getAllergies = 'get-allergies';
+  static const String saveAllergy = 'save-allergy';
+  static const String deleteAllergy = 'delete-allergy';
+  static const String getTreatments = 'get-treatments';
+  static const String saveTreatment = 'save-treatment';
+  static const String deleteTreatment = 'delete-treatment';
+  static const String getVaccinations = 'get-vaccinations';
+  static const String saveVaccination = 'save-vaccination';
+  static const String deleteVaccination = 'delete-vaccination';
+  static const String getLabResults = 'get-lab-results';
+  static const String saveLabResult = 'save-lab-result';
+  static const String deleteLabResult = 'delete-lab-result';
+  static const String getMedicalDocuments = 'get-medical-documents';
+  static const String saveMedicalDocument = 'save-medical-document';
+  static const String deleteMedicalDocument = 'delete-medical-document';
+  static const String getMeasurements = 'get-measurements';
+  static const String saveMeasurement = 'save-measurement';
+  static const String deleteMeasurement = 'delete-measurement';
+  static const String getEmergencyContacts = 'get-emergency-contacts';
+  static const String saveEmergencyContact = 'save-emergency-contact';
+  static const String deleteEmergencyContact = 'delete-emergency-contact';
 }

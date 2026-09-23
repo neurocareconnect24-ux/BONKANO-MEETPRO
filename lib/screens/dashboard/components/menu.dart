@@ -2,6 +2,7 @@ enum BottomItem {
   home,
   appointment,
   encounter,
+  copilot,
   payout,
   settings,
   profile,

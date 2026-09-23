@@ -40,7 +40,14 @@ class PatientInfoCard extends StatelessWidget {
                 children: [
                   Text("${locale.value.gender}:", style: secondaryTextStyle(size: 12)),
                   4.width,
-                  Text(patientDetailCont.patientModel.value.gender.capitalize(), style: boldTextStyle(size: 12)),
+                  Text(
+                    patientDetailCont.patientModel.value.gender.toLowerCase() == 'male' 
+                      ? locale.value.male 
+                      : (patientDetailCont.patientModel.value.gender.toLowerCase() == 'female' 
+                          ? locale.value.female 
+                          : patientDetailCont.patientModel.value.gender.capitalize()), 
+                    style: boldTextStyle(size: 12),
+                  ),
                 ],
               ),
             ],

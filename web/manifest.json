@@ -1,6 +1,6 @@
 {
-    "name": "Bonkano Meet Pro",
-    "short_name": "Bonkano Meet Pro",
+    "name": "Bonkano Pro",
+    "short_name": "Bonkano Pro",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

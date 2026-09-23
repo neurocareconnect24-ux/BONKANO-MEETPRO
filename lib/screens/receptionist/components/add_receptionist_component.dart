@@ -162,7 +162,11 @@ class AddReceptionistComponent extends StatelessWidget {
                                         color: addReceptionistCont.selectedGender.value.id == genders[index].id ? appColorPrimary : context.scaffoldBackgroundColor,
                                       ),
                                       child: Text(
-                                        genders[index].name,
+                                        genders[index].slug?.toLowerCase() == 'male' 
+                                            ? locale.value.male 
+                                            : (genders[index].slug?.toLowerCase() == 'female' 
+                                                ? locale.value.female 
+                                                : genders[index].name),
                                         style: secondaryTextStyle(
                                           color: addReceptionistCont.selectedGender.value.id == genders[index].id ? white : null,
                                         ),

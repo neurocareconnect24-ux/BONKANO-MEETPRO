@@ -30,7 +30,7 @@ class MoreInfoComponent extends StatelessWidget {
         Text(locale.value.moreInformation, style: boldTextStyle(size: 14, weight: FontWeight.w600, color: isDarkMode.value ? null : darkGrayTextColor)),
         8.height,
         SettingItemWidget(
-          title: locale.value.clinicDetail,
+          title: locale.value.clinicalDetail,
           decoration: boxDecorationDefault(
             color: context.cardColor,
           ),
@@ -46,8 +46,8 @@ class MoreInfoComponent extends StatelessWidget {
         ),
         SettingItemWidget(
           title: encounterData.typeLabel.isNotEmpty
-              ? "Rapport : ${encounterData.typeLabel}"
-              : "Rapport : ${encounterData.encounterType.toUpperCase()}",
+              ? "Compte Rendu : ${encounterData.typeLabel}"
+              : "Compte Rendu : ${encounterData.encounterType.toUpperCase()}",
           decoration: boxDecorationDefault(
             color: context.cardColor,
           ),

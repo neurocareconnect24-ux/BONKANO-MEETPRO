@@ -61,17 +61,27 @@ class StructuredReportScreen extends StatelessWidget {
       });
     }
 
-    return TextFormField(
-      initialValue: controller.formData[key]?.toString() ?? '',
-      key: ValueKey(key),
-      decoration: inputDecoration(context, labelText: label).copyWith(
-        hintText: placeholder.isNotEmpty ? placeholder : null,
-      ),
-      maxLines: type == 'textarea' ? 4 : 1,
-      onChanged: (val) {
-        controller.updateField(key, val);
-      },
-    ).paddingBottom(16);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label.isNotEmpty)
+          Text(
+            label,
+            style: primaryTextStyle(size: 14, weight: FontWeight.w600),
+          ).paddingBottom(8),
+        TextFormField(
+          initialValue: controller.formData[key]?.toString() ?? '',
+          key: ValueKey(key),
+          decoration: inputDecoration(context).copyWith(
+            hintText: placeholder.isNotEmpty ? placeholder : null,
+          ),
+          maxLines: type == 'textarea' ? 4 : 1,
+          onChanged: (val) {
+            controller.updateField(key, val);
+          },
+        ).paddingBottom(16),
+      ],
+    );
   }
 
   @override

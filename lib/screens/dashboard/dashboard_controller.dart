@@ -21,6 +21,8 @@ import '../appointment/appointments_screen.dart';
 import '../home/home_controller.dart';
 import '../home/home_screen.dart';
 import '../Encounter/all_encounters_screen.dart';
+import '../patient/all_patient_list.dart';
+import '../copilot/copilot_screen.dart';
 import 'components/menu.dart';
 
 class DashboardController extends GetxController {
@@ -31,6 +33,7 @@ class DashboardController extends GetxController {
     BottomBarItem(title: locale.value.home, icon: Assets.navigationIcHomeOutlined, activeIcon: Assets.navigationIcHomeFilled, type: BottomItem.home.name),
     BottomBarItem(title: locale.value.appointments, icon: Assets.navigationIcCalenderOutlined, activeIcon: Assets.navigationIcCalenderFilled, type: BottomItem.appointment.name),
     if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) BottomBarItem(title: locale.value.encounters, icon: Assets.iconsIcEncounter, activeIcon: Assets.iconsIcEncounter, type: BottomItem.encounter.name),
+    if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) BottomBarItem(title: 'Copilote', icon: Assets.iconsIcVoice, activeIcon: Assets.iconsIcVoice, type: BottomItem.copilot.name),
     if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)) BottomBarItem(title: locale.value.payouts, icon: Assets.iconsIcTotalPayout, activeIcon: Assets.iconsIcTotalPayout, type: BottomItem.payout.name),
     isLoggedIn.value
         ? BottomBarItem(title: locale.value.profile, icon: Assets.navigationIcUserOutlined, activeIcon: Assets.navigationIcUserFilled, type: BottomItem.profile.name)
@@ -43,6 +46,7 @@ class DashboardController extends GetxController {
     HomeScreen(),
     AppointmentsScreen(),
     if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) AllEncountersScreen(),
+    if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) CopilotScreen(),
     if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)) PayoutHistory(isFromBottomBar: true),
     isLoggedIn.value ? ProfileScreen() : SettingScreen(),
   ].obs;
@@ -88,6 +92,7 @@ class DashboardController extends GetxController {
       BottomBarItem(title: locale.value.home, icon: Assets.navigationIcHomeOutlined, activeIcon: Assets.navigationIcHomeFilled, type: BottomItem.home.name),
       BottomBarItem(title: locale.value.appointments, icon: Assets.navigationIcCalenderOutlined, activeIcon: Assets.navigationIcCalenderFilled, type: BottomItem.appointment.name),
       if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) BottomBarItem(title: locale.value.encounters, icon: Assets.iconsIcEncounter, activeIcon: Assets.iconsIcEncounter, type: BottomItem.encounter.name),
+      if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) BottomBarItem(title: 'Copilote', icon: Assets.iconsIcVoice, activeIcon: Assets.iconsIcVoice, type: BottomItem.copilot.name),
       if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)) BottomBarItem(title: locale.value.payouts, icon: Assets.iconsIcTotalPayout, activeIcon: Assets.iconsIcTotalPayout, type: BottomItem.payout.name),
       isLoggedIn.value
           ? BottomBarItem(title: locale.value.profile, icon: Assets.navigationIcUserOutlined, activeIcon: Assets.navigationIcUserFilled, type: BottomItem.profile.name)
@@ -97,6 +102,7 @@ class DashboardController extends GetxController {
       HomeScreen(),
       AppointmentsScreen(),
       if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) AllEncountersScreen(),
+      if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)) CopilotScreen(),
       if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)) PayoutHistory(isFromBottomBar: true),
       isLoggedIn.value ? ProfileScreen() : SettingScreen(),
     ]);
