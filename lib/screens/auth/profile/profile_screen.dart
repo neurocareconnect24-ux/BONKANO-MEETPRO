@@ -81,21 +81,27 @@ class ProfileScreen extends StatelessWidget {
                     title: 'Mes conseils vid\u00e9os',
                     subTitle: 'G\u00e9rer vos vid\u00e9os sant\u00e9 et reels',
                     splashColor: transparentColor,
-                    leading: const Icon(Icons.video_library_rounded, color: appColorPrimary),
+                    titleTextStyle: boldTextStyle(size: 14),
+                    leading: const Icon(Icons.video_library_rounded, color: appColorPrimary).circularLightPrimaryBg(),
+                    trailing: trailing,
+                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
                     onTap: () {
                       Get.to(() => DoctorVideosScreen());
                     },
                   ),
                 SettingItemWidget(
-                    decoration: boxDecorationDefault(color: context.cardColor),
-                    title: 'Mes patients',
-                    subTitle: 'Gérer votre liste de patients',
-                    splashColor: transparentColor,
-                    leading: commonLeadingWid(imgPath: Assets.iconsIcPatients).circularLightPrimaryBg(),
-                    onTap: () {
-                      Get.to(() => AllPatientList());
-                    },
-                  ),
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Mes patients',
+                  subTitle: 'Gérer votre liste de patients',
+                  splashColor: transparentColor,
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: commonLeadingWid(imgPath: Assets.iconsIcPatients, color: appColorPrimary).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                  onTap: () {
+                    Get.to(() => AllPatientList());
+                  },
+                ).paddingTop(16),
                   SettingItemWidget(
                   decoration: boxDecorationDefault(color: context.cardColor),
                   title: locale.value.editProfile,

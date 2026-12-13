@@ -12,7 +12,6 @@ import '../../utils/constants.dart';
 import '../appointment/appointments_controller.dart';
 import '../home/home_controller.dart';
 import '../payout/payout_history_controller.dart';
-import 'components/btm_nav_item.dart';
 import 'dashboard_controller.dart';
 import 'components/menu.dart';
 
@@ -26,61 +25,72 @@ class DashboardScreen extends StatelessWidget {
     return DoublePressBackWidget(
       message: locale.value.pressBackAgainToExitApp,
       child: Scaffold(
-        body: Stack(
-          children: [
-            Obx(() => dashboardController.screen[dashboardController.currentIndex.value]),
-            Obx(
-              () => Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  // padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  margin: const EdgeInsets.symmetric(horizontal: 24),
-                  decoration: BoxDecoration(
-                    color: isDarkMode.value ? fullDarkCanvasColor.withValues(alpha: 0.9) : canvasColor.withValues(alpha: 0.9),
-                    borderRadius: const BorderRadius.all(Radius.circular(50)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: isDarkMode.value ? appBodyColor.withValues(alpha: 0.3) : canvasColor.withValues(alpha: 0.3),
-                        offset: Offset(0, isDarkMode.value ? 5 : 20),
-                        blurRadius: isDarkMode.value ? 5 : 20,
-                      ),
-                    ],
-                    //  border: Border.all(color: dividerColor),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ...List.generate(
-                        dashboardController.bottomNavItems.length,
-                        (index) {
-                          BottomBarItem navBar = dashboardController.bottomNavItems[index];
-                          return Obx(
-                            () => BtmNavItem(
-                              navBar: navBar,
-                              isFirst: index == 0,
-                              isLast: index == dashboardController.bottomNavItems.length - 1,
-                              press: () {
-                                if (!isLoggedIn.value && (index == 1 || index == 2)) {
-                                  doIfLoggedIn(() {
-                                    handleChangeTabIndex(index);
-                                  });
-                                } else {
-                                  handleChangeTabIndex(index);
-                                }
-                              },
-                              selectedNav: dashboardController.selectedBottonNav.value,
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ).fit(),
+        body: Obx(() => dashboardController.screen[dashboardController.currentIndex.value]),
+        bottomNavigationBar: Obx(() {
+          final items = dashboardController.bottomNavItems;
+          final currentIdx = dashboardController.currentIndex.value.clamp(0, items.length - 1);
+          return Container(
+            decoration: BoxDecoration(
+              color: isDarkMode.value ? fullDarkCanvasColor : Colors.white,
+              border: Border(
+                top: BorderSide(
+                  color: isDarkMode.value ? Colors.white12 : const Color(0xFFE2E8F0),
+                  width: 1,
                 ),
-              ).paddingSymmetric(vertical: 15),
-            )
-          ],
-        ),
-        extendBody: true,
+              ),
+            ),
+            child: SafeArea(
+              top: false,
+              child: BottomNavigationBar(
+                type: BottomNavigationBarType.fixed,
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                currentIndex: currentIdx,
+                selectedItemColor: appColorPrimary,
+                unselectedItemColor: const Color(0xFF64748B),
+                showSelectedLabels: true,
+                showUnselectedLabels: true,
+                selectedFontSize: 11,
+                unselectedFontSize: 11,
+                selectedLabelStyle: boldTextStyle(size: 11, color: appColorPrimary),
+                unselectedLabelStyle: primaryTextStyle(size: 11, color: const Color(0xFF64748B)),
+                onTap: (index) {
+                  if (!isLoggedIn.value && (index == 1 || index == 2)) {
+                    doIfLoggedIn(() {
+                      handleChangeTabIndex(index);
+                    });
+                  } else {
+                    handleChangeTabIndex(index);
+                  }
+                },
+                items: List.generate(items.length, (index) {
+                  final BottomBarItem navBar = items[index];
+                  return BottomNavigationBarItem(
+                    icon: Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: Image.asset(
+                        navBar.icon,
+                        width: 22,
+                        height: 22,
+                        color: const Color(0xFF64748B),
+                      ),
+                    ),
+                    activeIcon: Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: Image.asset(
+                        navBar.activeIcon,
+                        width: 22,
+                        height: 22,
+                        color: appColorPrimary,
+                      ),
+                    ),
+                    label: navBar.title,
+                  );
+                }),
+              ),
+            ),
+          );
+        }),
       ),
     );
   }

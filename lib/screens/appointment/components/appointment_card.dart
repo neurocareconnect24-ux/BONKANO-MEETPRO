@@ -245,7 +245,9 @@ class AppointmentCard extends StatelessWidget {
                 ],
                 Row(
                   children: [
-                    if (appointment.status != StatusConst.check_in)
+                    if (appointment.status == StatusConst.pending ||
+                        appointment.status == StatusConst.confirmed ||
+                        appointment.status == StatusConst.check_in) ...[
                       AppButton(
                         width: Get.width,
                         height: 48,
@@ -276,7 +278,8 @@ class AppointmentCard extends StatelessWidget {
                         text: locale.value.cancel,
                         textStyle: appButtonPrimaryColorText,
                       ).expand(),
-                    8.width,
+                      8.width,
+                    ],
                     AppButton(
                       width: Get.width,
                       height: 48,

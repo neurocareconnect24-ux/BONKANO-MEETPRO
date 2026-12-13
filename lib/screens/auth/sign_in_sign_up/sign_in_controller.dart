@@ -15,6 +15,7 @@ import '../../../utils/app_common.dart';
 import '../../../utils/common_base.dart';
 import '../../../utils/constants.dart';
 import '../../../utils/local_storage.dart';
+import '../../../utils/push_notification_service.dart';
 import '../../../utils/secure_storage.dart';
 import '../model/login_roles_model.dart';
 import '../services/social_logins.dart';
@@ -183,6 +184,11 @@ class SignInController extends GetxController {
       isLoggedIn(true);
       setValueToLocal(SharedPreferenceConst.IS_LOGGED_IN, true);
       setValueToLocal(SharedPreferenceConst.IS_REMEMBER_ME, isRememberMe.value);
+      try {
+        PushNotificationService().registerFCMandTopics();
+      } catch (e) {
+        log('FCM registration skipped: $e');
+      }
       if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && selectedAppClinic.value.id.isNegative) {
         Get.to(
           () => ChooseClinicScreen(),

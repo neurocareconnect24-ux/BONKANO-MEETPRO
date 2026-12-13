@@ -47,7 +47,7 @@ class DefaultFirebaseOptions {
   }
 
 static const FirebaseOptions android = FirebaseOptions(
-  appId: "1:214738954591:ios:4e0802e08779ddc75f6eea",
+  appId: '1:214738954591:android:2db36c26c0fcae255f6eea',
   apiKey: 'AIzaSyCBwddeG80wz19VNhbQ7rl6bDq49csTgNo',
   projectId: 'kivicareneurocare',
   messagingSenderId: '214738954591',
@@ -55,11 +55,12 @@ static const FirebaseOptions android = FirebaseOptions(
 );
 
 static const FirebaseOptions ios = FirebaseOptions(
-  appId: "FIREBASE iOS APP ID",
-  apiKey: 'FIREBASE API KEY',
+  appId: '1:214738954591:ios:4e0802e08779ddc75f6eea',
+  apiKey: 'AIzaSyDe2FTjoIK44oYsWjwd51nOtkLAt5MIsrA',
   projectId: 'kivicareneurocare',
   messagingSenderId: '214738954591',
   storageBucket: 'kivicareneurocare.firebasestorage.app',
+  iosClientId: '214738954591-kfuu48m0kelo38n31lj4sou28n2mreeh.apps.googleusercontent.com',
   iosBundleId: 'com.neurocareconnect.telemed',
 );
 }

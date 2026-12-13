@@ -140,9 +140,8 @@ class CancellationsBookingChargeDialog extends StatelessWidget {
   Future<void> updateStatus({required int appointmentId, required String status}) async {
     loaderOnOFF.call(true);
     Map<String, dynamic> req = {
-      CancellationStatusKeys.status: appointmentData.status,
       BookingUpdateKeys.startAt: appointmentData.startDateTime,
-      CancellationStatusKeys.reason: textFieldReason.text,
+      CancellationStatusKeys.reason: textFieldReason.text.trim(),
       CancellationStatusKeys.status: RequestStatus.CANCELLED,
       CancellationStatusKeys.advancePaidAmount: appointmentData.advancePaidAmount,
       BookingUpdateKeys.paymentStatus: appointmentData.isAdvancePaymentDone ? SERVICE_PAYMENT_STATUS_ADVANCE_PAID : appointmentData.paymentStatus.validate(),
@@ -174,7 +173,8 @@ class CancellationsBookingChargeDialog extends StatelessWidget {
   Future<void> handleClick() async {
     if (formKey.currentState!.validate()) {
       formKey.currentState!.save();
-      if (appointmentData.status == RequestStatus.pending || appointmentData.status == RequestStatus.hold || appointmentData.status == RequestStatus.accept) {
+      final currentStatus = appointmentData.status.validate().toLowerCase();
+      if (currentStatus != RequestStatus.CANCELLED && currentStatus != StatusConst.checkout && currentStatus != StatusConst.completed) {
         Get.back();
         await updateStatus(
           appointmentId: appointmentData.id.validate(),

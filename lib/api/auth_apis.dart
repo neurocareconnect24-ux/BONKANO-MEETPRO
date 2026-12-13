@@ -138,6 +138,7 @@ class AuthServiceApis {
       if (state.isNotEmpty) multiPartRequest.fields[UserKeys.state] = state;
       if (city.isNotEmpty) multiPartRequest.fields[UserKeys.city] = city;
       if (pinCode.isNotEmpty) multiPartRequest.fields[UserKeys.pinCode] = pinCode;
+      if (playerId.trim().isNotEmpty) multiPartRequest.fields['player_id'] = playerId.trim();
 
       if (imageFile != null) {
         multiPartRequest.files.add(await MultipartFile.fromPath(UserKeys.profileImage, imageFile.path));

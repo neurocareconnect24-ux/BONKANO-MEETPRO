@@ -68,3 +68,8 @@ nul
 # Environment files
 .env
 *.env.*
+
+# Marketing videos & env
+.env
+/marketing_videos/
+marketing_videos/

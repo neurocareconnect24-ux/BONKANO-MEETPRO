@@ -7,6 +7,7 @@ import 'package:bonkano_meet_pro/utils/local_storage.dart';
 import '../api/auth_apis.dart';
 import '../utils/common_base.dart';
 import '../utils/constants.dart';
+import '../utils/push_notification_service.dart';
 import 'auth/model/app_configuration_res.dart';
 import 'auth/model/login_response.dart';
 import 'auth/sign_in_sign_up/signin_screen.dart';
@@ -67,6 +68,7 @@ class SplashScreenController extends GetxController {
           isLoggedIn(true);
           loginUserData.value = UserData.fromJson(userData);
           selectedAppClinic(loginUserData.value.selectedClinic);
+          PushNotificationService().registerFCMandTopics();
           if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && selectedAppClinic.value.id.isNegative) {
             AuthServiceApis.clearData();
             Get.offAll(() => SignInScreen());

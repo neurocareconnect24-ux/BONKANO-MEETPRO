@@ -45,6 +45,7 @@ void main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((value) {
     if (isFCMSupported) {
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
       PushNotificationService().initFirebaseMessaging();
     }
     if (kReleaseMode && (Platform.isAndroid || Platform.isIOS)) {

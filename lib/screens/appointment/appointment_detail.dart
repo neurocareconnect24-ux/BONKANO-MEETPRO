@@ -333,17 +333,59 @@ class AppointmentDetail extends StatelessWidget {
                               appointmentData: appointmentDetailCont.appintmentData.value,
                               isDurationMode: checkTimeDifference(inputDateTime: DateTime.parse(appointmentDetailCont.appintmentData.value.appointmentDate.validate())),
                               loaderOnOFF: (p0) {
-                                appointmentDetailCont.isLoading(p0);
+                                appointmentDetailCont.isUpdateLoading(p0);
                               },
                               onBookingCancelled: () {
                                 appointmentDetailCont.init();
-                                Get.find<AppointmentsController>().getAppointmentList();
+                                if (Get.isRegistered<AppointmentsController>()) {
+                                  final acont = Get.find<AppointmentsController>();
+                                  acont.page(1);
+                                  acont.getAppointmentList();
+                                }
                               },
                             ),
                           ),
                         );
                       },
                     ).expand(),
+                    if (appointmentDetailCont.appintmentData.value.status == StatusConst.confirmed ||
+                        appointmentDetailCont.appintmentData.value.status == StatusConst.check_in) ...[
+                      const SizedBox(width: 12),
+                      AppButton(
+                        width: Get.width,
+                        height: 48,
+                        padding: EdgeInsets.zero,
+                        color: Colors.red,
+                        shapeBorder: RoundedRectangleBorder(borderRadius: radius(defaultAppButtonRadius / 2)),
+                        text: locale.value.cancel,
+                        textStyle: appButtonPrimaryColorText.copyWith(color: white),
+                        onTap: () {
+                          Get.bottomSheet(
+                            isScrollControlled: true,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                bottom: MediaQuery.of(context).viewInsets.bottom,
+                              ),
+                              child: CancellationsBookingChargeDialog(
+                                appointmentData: appointmentDetailCont.appintmentData.value,
+                                isDurationMode: checkTimeDifference(inputDateTime: DateTime.parse(appointmentDetailCont.appintmentData.value.appointmentDate.validate())),
+                                loaderOnOFF: (p0) {
+                                  appointmentDetailCont.isUpdateLoading(p0);
+                                },
+                                onBookingCancelled: () {
+                                  appointmentDetailCont.init();
+                                  if (Get.isRegistered<AppointmentsController>()) {
+                                    final acont = Get.find<AppointmentsController>();
+                                    acont.page(1);
+                                    acont.getAppointmentList();
+                                  }
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                      ).expand(),
+                    ],
                   ],
                 ).paddingSymmetric(horizontal: 16);
               } else {
@@ -396,6 +438,44 @@ class AppointmentDetail extends StatelessWidget {
                         }
                       },
                     ).expand(),
+                    if (appointmentDetailCont.appintmentData.value.status == StatusConst.confirmed ||
+                        appointmentDetailCont.appintmentData.value.status == StatusConst.check_in) ...[
+                      const SizedBox(width: 12),
+                      AppButton(
+                        width: Get.width,
+                        height: 48,
+                        padding: EdgeInsets.zero,
+                        color: Colors.red,
+                        shapeBorder: RoundedRectangleBorder(borderRadius: radius(defaultAppButtonRadius / 2)),
+                        text: locale.value.cancel,
+                        textStyle: appButtonPrimaryColorText.copyWith(color: white),
+                        onTap: () {
+                          Get.bottomSheet(
+                            isScrollControlled: true,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                bottom: MediaQuery.of(context).viewInsets.bottom,
+                              ),
+                              child: CancellationsBookingChargeDialog(
+                                appointmentData: appointmentDetailCont.appintmentData.value,
+                                isDurationMode: checkTimeDifference(inputDateTime: DateTime.parse(appointmentDetailCont.appintmentData.value.appointmentDate.validate())),
+                                loaderOnOFF: (p0) {
+                                  appointmentDetailCont.isUpdateLoading(p0);
+                                },
+                                onBookingCancelled: () {
+                                  appointmentDetailCont.init();
+                                  if (Get.isRegistered<AppointmentsController>()) {
+                                    final acont = Get.find<AppointmentsController>();
+                                    acont.page(1);
+                                    acont.getAppointmentList();
+                                  }
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                      ).expand(),
+                    ],
                   ],
                 ).paddingSymmetric(horizontal: 16);
               }
